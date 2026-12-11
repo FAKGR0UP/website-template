@@ -27,7 +27,7 @@ export interface OEmbedProvider {
   needsFormat?: boolean;
 }
 
-export const PROVIDERS: OEmbedProvider[] = [
+const PROVIDERS: OEmbedProvider[] = [
   {
     name: "YouTube",
     endpoint: "https://www.youtube.com/oembed",
