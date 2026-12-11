@@ -148,6 +148,41 @@ async function buildImageMap(): Promise<Map<string, string>> {
   return map;
 }
 
+/** True when a post opts out of indexing via `noindex` or a `robots` string. */
+function isNoindex(frontmatter: ContentMetadata["frontmatter"]): boolean {
+  const { noindex, robots } = frontmatter;
+  return noindex === true || (typeof robots === "string" && /noindex/i.test(robots));
+}
+
+/**
+ * URLs of posts marked noindex. composeSitemap lists every post, but a noindex
+ * URL in the sitemap is a contradictory signal, so these get filtered out.
+ */
+async function buildNoindexUrls(): Promise<Set<string>> {
+  const urls = new Set<string>();
+  for (const locale of LOCALES) {
+    const docs = await blog.getAll({ locale });
+    for (const doc of docs) {
+      if (isNoindex(doc.frontmatter)) urls.add(blog.url(doc.slug, locale));
+    }
+  }
+  return urls;
+}
+
+/** Drop noindex URLs, both as entries and as other entries' hreflang targets. */
+function withoutNoindex(entries: Entry[], noindex: Set<string>): Entry[] {
+  return entries
+    .filter((entry) => !noindex.has(entry.url))
+    .map((entry) => {
+      const languages = entry.alternates?.languages;
+      if (!languages) return entry;
+      const kept = Object.fromEntries(
+        Object.entries(languages).filter(([, url]) => !noindex.has(url as string)),
+      );
+      return { ...entry, alternates: { ...entry.alternates, languages: kept } };
+    });
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [posts, authors, topics] = await Promise.all([
     allPosts(),
@@ -170,15 +205,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ),
   ];
 
-  const [entries, imageMap] = await Promise.all([
+  const [entries, imageMap, noindexUrls] = await Promise.all([
     composeSitemap({
       collections: [blog],
       locales: LOCALES,
       staticEntries,
     }),
     buildImageMap(),
+    buildNoindexUrls(),
   ]);
-  return expandLocales(entries).map((entry) => {
+  return withoutNoindex(expandLocales(entries), noindexUrls).map((entry) => {
     const image = imageMap.get(entry.url);
     return image ? { ...entry, images: [image] } : entry;
   });
