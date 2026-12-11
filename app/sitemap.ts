@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import type { ContentMetadata } from "@next-md-blog/core";
 import { composeSitemap } from "@next-md-blog/core";
-import { blog, glossary } from "@/next-md-blog.config";
+import { blog } from "@/next-md-blog.config";
 import { siteConfig } from "@/site.config";
 import { LOCALES, DEFAULT_LOCALE, hreflangFor } from "@/lib/i18n";
 import { toAbsoluteUrl, localeUrl } from "@/lib/url";
@@ -36,12 +36,10 @@ function newestDate(docs: ContentMetadata[]): Date | undefined {
   return newest === undefined ? undefined : new Date(newest);
 }
 
-/** Collect every locale's docs of a collection once. */
-async function allDocs(
-  collection: typeof blog | typeof glossary,
-): Promise<ContentMetadata[]> {
+/** Collect every locale's blog posts once. */
+async function allPosts(): Promise<ContentMetadata[]> {
   const perLocale = await Promise.all(
-    LOCALES.map((locale) => collection.getAll({ locale })),
+    LOCALES.map((locale) => blog.getAll({ locale })),
   );
   return perLocale.flat();
 }
@@ -133,22 +131,17 @@ function escapeXmlUrl(url: string): string {
 }
 
 /**
- * Map each post/term URL to its hero/OG image so the sitemap can carry
+ * Map each post URL to its hero/OG image so the sitemap can carry
  * `<image:image>` entries (Google Images discovery). Built once across locales.
  */
 async function buildImageMap(): Promise<Map<string, string>> {
   const map = new Map<string, string>();
-  for (const collection of [blog, glossary]) {
-    for (const locale of LOCALES) {
-      const docs = await collection.getAll({ locale });
-      for (const doc of docs) {
-        const image = resolveHeroImage(doc.frontmatter);
-        if (image) {
-          map.set(
-            collection.url(doc.slug, locale),
-            escapeXmlUrl(toAbsoluteUrl(image)),
-          );
-        }
+  for (const locale of LOCALES) {
+    const docs = await blog.getAll({ locale });
+    for (const doc of docs) {
+      const image = resolveHeroImage(doc.frontmatter);
+      if (image) {
+        map.set(blog.url(doc.slug, locale), escapeXmlUrl(toAbsoluteUrl(image)));
       }
     }
   }
@@ -156,22 +149,16 @@ async function buildImageMap(): Promise<Map<string, string>> {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [posts, terms, authors, topics] = await Promise.all([
-    allDocs(blog),
-    allDocs(glossary),
+  const [posts, authors, topics] = await Promise.all([
+    allPosts(),
     getPublishedAuthors(),
     topicEntries(),
   ]);
   const lastPost = newestDate(posts);
-  const lastTerm = newestDate(terms);
-  const lastAny = [lastPost, lastTerm]
-    .filter((d): d is Date => !!d)
-    .sort((a, b) => b.getTime() - a.getTime())[0];
 
   const staticEntries: Entry[] = [
-    staticEntry("", { changeFrequency: "daily", priority: 1, lastModified: lastAny }),
+    staticEntry("", { changeFrequency: "daily", priority: 1, lastModified: lastPost }),
     staticEntry("/blog", { changeFrequency: "weekly", priority: 0.7, lastModified: lastPost }),
-    staticEntry("/glossary", { changeFrequency: "weekly", priority: 0.7, lastModified: lastTerm }),
     staticEntry("/authors", { changeFrequency: "monthly", priority: 0.5 }),
     ...authors.map((a) =>
       staticEntry(`/authors/${a.slug}`, { changeFrequency: "monthly", priority: 0.5 }),
@@ -185,7 +172,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const [entries, imageMap] = await Promise.all([
     composeSitemap({
-      collections: [blog, glossary],
+      collections: [blog],
       locales: LOCALES,
       staticEntries,
     }),
