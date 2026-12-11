@@ -8,7 +8,7 @@ import { homeCrumb, blogCrumb } from "@/lib/breadcrumbs";
 import { toCollectionItems } from "@/lib/collection";
 import { CollectionJsonLd } from "@/components/seo/collection-jsonld";
 import { blog } from "@/next-md-blog.config";
-import { siteConfig } from "@/site.config";
+import { localeUrl } from "@/lib/url";
 import { LOCALES } from "@/lib/i18n";
 import { getDictionary, hasLocale } from "../../../dictionaries";
 
@@ -39,7 +39,7 @@ export async function generateMetadata({
   const locale = lang;
   const dict = await getDictionary(locale);
   const decoded = decodeURIComponent(tag);
-  const url = `${siteConfig.url}/${lang}/blog/tags/${tag}`;
+  const url = localeUrl(lang, `/blog/tags/${tag}`);
   const title = `${dict.tag.title} "${decoded}"`;
   const description = clampDescription(
     `${dict.tag.title} ${decoded}. ${dict.metadata.blogDescription}`,
@@ -74,7 +74,7 @@ export default async function TagPage({
       .includes(decoded),
   );
   if (filtered.length === 0) notFound();
-  const url = `${siteConfig.url}/${locale}/blog/tags/${tag}`;
+  const url = localeUrl(locale, `/blog/tags/${tag}`);
   return (
     <>
       <CollectionJsonLd

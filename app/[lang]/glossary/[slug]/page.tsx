@@ -6,7 +6,7 @@ import { MarkdownContent } from "@next-md-blog/core";
 import { glossary } from "@/next-md-blog.config";
 import { buildDocumentMetadata } from "@/lib/metadata";
 import { normalizeSchemaDates } from "@/lib/schema-dates";
-import { siteConfig } from "@/site.config";
+import { localeUrl } from "@/lib/url";
 import { LOCALES } from "@/lib/i18n";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -57,7 +57,7 @@ export default async function GlossaryTerm({
     glossary.schemaGraph(
       term,
       [
-        { name: dict.nav.home, url: `${siteConfig.url}/${locale}` },
+        { name: dict.nav.home, url: localeUrl(locale) },
         { name: "Glossary", url: glossary.indexUrl(locale) },
         {
           name: (term.frontmatter.title as string) ?? slug,

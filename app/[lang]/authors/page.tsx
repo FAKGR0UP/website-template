@@ -9,17 +9,13 @@ import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { authorHref, getPublishedAuthors } from "@/lib/authors";
 import { homeCrumb } from "@/lib/breadcrumbs";
-import { LOCALES } from "@/lib/i18n";
 import { staticPageMetadata } from "@/lib/metadata";
 import { blog } from "@/next-md-blog.config";
 import { siteConfig } from "@/site.config";
+import { localeUrl } from "@/lib/url";
 import { getDictionary, hasLocale } from "../dictionaries";
 
 type Params = { lang: string };
-
-export async function generateStaticParams() {
-  return LOCALES.map((lang) => ({ lang }));
-}
 
 export async function generateMetadata({
   params,
@@ -52,7 +48,7 @@ export default async function AuthorsIndex({
       postCount: (await blog.getByAuthor(a.slug, { locale })).length,
     })),
   );
-  const url = `${siteConfig.url}/${locale}/authors`;
+  const url = localeUrl(locale, "/authors");
 
   return (
     <>

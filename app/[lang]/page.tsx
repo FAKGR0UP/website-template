@@ -7,15 +7,12 @@ import { buttonVariants } from "@/components/ui/button";
 import { PostCard } from "@/components/post-card";
 import { blog } from "@/next-md-blog.config";
 import { siteConfig } from "@/site.config";
-import { LOCALES, hreflangFor } from "@/lib/i18n";
+import { localeUrl } from "@/lib/url";
+import { hreflangFor } from "@/lib/i18n";
 import { feedDiscoveryTypes, pageTitle, socialMetadata } from "@/lib/metadata";
 import { getDictionary, hasLocale } from "./dictionaries";
 
 type Params = { lang: string };
-
-export async function generateStaticParams() {
-  return LOCALES.map((lang) => ({ lang }));
-}
 
 export async function generateMetadata({
   params,
@@ -32,13 +29,13 @@ export async function generateMetadata({
     title: pageTitle(dict.metadata.homeTitle),
     description: dict.metadata.homeDescription,
     alternates: {
-      canonical: `${siteConfig.url}/${lang}`,
+      canonical: localeUrl(lang),
       languages: hreflangFor(siteConfig.url, "/"),
       types: feedDiscoveryTypes(lang),
     },
     ...socialMetadata({
       lang,
-      url: `${siteConfig.url}/${lang}`,
+      url: localeUrl(lang),
       title: siteConfig.name,
       description: dict.metadata.homeDescription,
     }),

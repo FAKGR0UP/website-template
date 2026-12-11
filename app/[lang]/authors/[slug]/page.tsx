@@ -15,6 +15,7 @@ import { PersonJsonLd } from "@/components/seo/person-jsonld";
 import { CollectionJsonLd } from "@/components/seo/collection-jsonld";
 import { blog } from "@/next-md-blog.config";
 import { siteConfig } from "@/site.config";
+import { localeUrl } from "@/lib/url";
 import { LOCALES, hreflangFor } from "@/lib/i18n";
 import { getDictionary, hasLocale } from "../../dictionaries";
 
@@ -40,7 +41,7 @@ export async function generateMetadata({
   if (!hasLocale(lang)) return {};
   const author = resolveAuthorBySlug(slug);
   if (!author) return { title: "Author not found" };
-  const url = `${siteConfig.url}/${lang}/authors/${slug}`;
+  const url = localeUrl(lang, `/authors/${slug}`);
   return {
     metadataBase: new URL(siteConfig.url),
     title: pageTitle(author.name),
