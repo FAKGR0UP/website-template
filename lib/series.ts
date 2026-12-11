@@ -5,7 +5,7 @@ import {
 } from "@next-md-blog/core";
 import { blog } from "@/next-md-blog.config";
 import { fmString } from "@/lib/frontmatter";
-import { siteConfig } from "@/site.config";
+import { localeUrl } from "@/lib/url";
 import { LOCALES, DEFAULT_LOCALE } from "@/lib/i18n";
 
 export interface ResolvedSeries {
@@ -51,7 +51,7 @@ export async function seriesHreflang(series: string): Promise<Record<string, str
   const languages: Record<string, string> = {};
   for (const locale of LOCALES) {
     const posts = await blog.getBySeries(series, { locale });
-    if (posts.length) languages[locale] = `${siteConfig.url}/${locale}/topics/${series}`;
+    if (posts.length) languages[locale] = localeUrl(locale, `/topics/${series}`);
   }
   const xDefault = languages[DEFAULT_LOCALE] ?? Object.values(languages)[0];
   if (xDefault) languages["x-default"] = xDefault;

@@ -3,6 +3,7 @@ import type { Collection, ContentDoc } from "@next-md-blog/core";
 import { siteConfig } from "@/site.config";
 import { LOCALES, DEFAULT_LOCALE, hreflangFor, type Locale } from "@/lib/i18n";
 import { toIsoDateTime } from "@/lib/schema-dates";
+import { localeUrl } from "@/lib/url";
 import { oembedDiscoveryTypes } from "@/lib/oembed/resolve";
 import { ogSize } from "@/lib/og-size";
 import { getImageDims } from "@/lib/image-dims";
@@ -173,7 +174,7 @@ export function staticPageMetadata(opts: {
   description: string;
   robots?: Metadata["robots"];
 }): Metadata {
-  const url = `${siteConfig.url}/${opts.lang}${opts.path}`;
+  const url = localeUrl(opts.lang, opts.path);
   const description = clampDescription(opts.description);
   return {
     metadataBase: new URL(siteConfig.url),

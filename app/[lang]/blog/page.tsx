@@ -7,7 +7,8 @@ import { Pagination } from "@/components/pagination";
 import { CollectionJsonLd } from "@/components/seo/collection-jsonld";
 import { blog } from "@/next-md-blog.config";
 import { siteConfig } from "@/site.config";
-import { LOCALES, hreflangFor } from "@/lib/i18n";
+import { localeUrl } from "@/lib/url";
+import { hreflangFor } from "@/lib/i18n";
 import { toCollectionItems } from "@/lib/collection";
 import { homeCrumb } from "@/lib/breadcrumbs";
 import { getDictionary, hasLocale } from "../dictionaries";
@@ -15,10 +16,6 @@ import { getDictionary, hasLocale } from "../dictionaries";
 const PAGE_SIZE = 9;
 
 type Params = { lang: string };
-
-export async function generateStaticParams() {
-  return LOCALES.map((lang) => ({ lang }));
-}
 
 export async function generateMetadata({
   params,
@@ -37,13 +34,13 @@ export async function generateMetadata({
     title: pageTitle(dict.metadata.blogTitle),
     description: dict.metadata.blogDescription,
     alternates: {
-      canonical: `${siteConfig.url}/${lang}/blog`,
+      canonical: localeUrl(lang, "/blog"),
       languages: hreflangFor(siteConfig.url, "/blog"),
       types: feedDiscoveryTypes(lang),
     },
     ...socialMetadata({
       lang,
-      url: `${siteConfig.url}/${lang}/blog`,
+      url: localeUrl(lang, "/blog"),
       title: dict.metadata.blogTitle,
       description: dict.metadata.blogDescription,
     }),
@@ -62,7 +59,7 @@ export default async function BlogIndex({
   const posts = await blog.getAll({ locale });
   const totalPages = Math.max(1, Math.ceil(posts.length / PAGE_SIZE));
   const page = posts.slice(0, PAGE_SIZE);
-  const url = `${siteConfig.url}/${locale}/blog`;
+  const url = localeUrl(locale, "/blog");
   return (
     <>
       <CollectionJsonLd
