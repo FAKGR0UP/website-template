@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { blog } from "@/next-md-blog.config";
-import { LOCALES, hasLocale, type Locale } from "@/lib/i18n";
+import { LOCALES, hasLocale } from "@/lib/i18n";
 
 export const dynamic = "force-static";
 export const revalidate = 3600;

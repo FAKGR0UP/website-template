@@ -7,7 +7,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { homeCrumb, blogCrumb } from "@/lib/breadcrumbs";
 import { Pagination } from "@/components/pagination";
 import { siteConfig } from "@/site.config";
-import { LOCALES, hreflangFor, type Locale } from "@/lib/i18n";
+import { LOCALES, hreflangFor } from "@/lib/i18n";
 import { getDictionary, hasLocale } from "../../../dictionaries";
 
 const PAGE_SIZE = 9;
