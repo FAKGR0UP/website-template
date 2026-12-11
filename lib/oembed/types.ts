@@ -3,7 +3,7 @@
  * All four types share a common base; type-specific fields are optional here
  * and narrowed at the render site.
  */
-export type OEmbedType = "photo" | "video" | "link" | "rich";
+type OEmbedType = "photo" | "video" | "link" | "rich";
 
 export interface OEmbedResponse {
   type: OEmbedType;

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { blog } from "@/next-md-blog.config";
 import { siteConfig } from "@/site.config";
-import { LOCALES, hreflangFor, type Locale } from "@/lib/i18n";
+import { LOCALES, hreflangFor } from "@/lib/i18n";
 import { getDictionary, hasLocale } from "../dictionaries";
 
 type Params = { lang: string };

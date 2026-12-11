@@ -12,7 +12,7 @@ import { toCollectionItems } from "@/lib/collection";
 import { CollectionJsonLd } from "@/components/seo/collection-jsonld";
 import { blog } from "@/next-md-blog.config";
 import { siteConfig } from "@/site.config";
-import { LOCALES, type Locale } from "@/lib/i18n";
+import { LOCALES } from "@/lib/i18n";
 import { seriesHreflang } from "@/lib/series";
 import { getDictionary, hasLocale } from "../../dictionaries";
 

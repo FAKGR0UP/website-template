@@ -7,7 +7,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { PostCard } from "@/components/post-card";
 import { blog } from "@/next-md-blog.config";
 import { siteConfig } from "@/site.config";
-import { LOCALES, hreflangFor, type Locale } from "@/lib/i18n";
+import { LOCALES, hreflangFor } from "@/lib/i18n";
 import { feedDiscoveryTypes, pageTitle, socialMetadata } from "@/lib/metadata";
 import { getDictionary, hasLocale } from "./dictionaries";
 

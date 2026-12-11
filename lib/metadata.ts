@@ -8,14 +8,14 @@ import { ogSize } from "@/lib/og-size";
 import { getImageDims } from "@/lib/image-dims";
 
 /** Google truncates SERP titles around 60 characters. */
-export const MAX_TITLE_LENGTH = 60;
+const MAX_TITLE_LENGTH = 60;
 
 /**
  * Render a page title with the ` | Site Name` suffix only when the result
  * still fits in {@link MAX_TITLE_LENGTH}; otherwise return the bare title so
  * the primary keyword isn't pushed past the SERP cut-off.
  */
-export function fitTitle(title: string, siteName: string = siteConfig.name): string {
+function fitTitle(title: string, siteName: string = siteConfig.name): string {
   const suffixed = `${title} | ${siteName}`;
   return suffixed.length <= MAX_TITLE_LENGTH ? suffixed : title;
 }
