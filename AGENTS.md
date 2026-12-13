@@ -12,6 +12,11 @@ Follow `CLEAN_CODE.md` on every change. It covers every chapter of *Clean Code* 
 
 When a rule conflicts with an existing pattern in the codebase, match the codebase and flag it.
 
+## Project docs
+- Writing or editing a blog post: follow `BLOG_WRITING.md` (house voice) and the steps in `.claude/skills/write-blog-post/SKILL.md`.
+- Anything affecting indexing, the sitemap, locales or page count: follow `SEO.md`.
+- Styling: follow `DESIGN.md`.
+
 ## React / Next.js
 - Default to Server Components. Add `"use client"` only for interactivity, and push it as far down the tree as possible.
 - Keep data fetching and business logic in `lib/`, and keep components presentational.
