@@ -47,6 +47,22 @@ function authorUrl(authors: (string | { name: string; url?: string })[]): string
 }
 
 /**
+ * `getOne` throws on slugs it considers invalid (nested, `..`, empty). Those
+ * come straight from the request here, so treat them as "not found".
+ */
+async function getDocOrNull(
+  collection: (typeof collections)[number],
+  slug: string,
+  locale: string,
+) {
+  try {
+    return await collection.getOne(slug, { locale });
+  } catch {
+    return null;
+  }
+}
+
+/**
  * Resolve a page URL on this site to an oEmbed `link` payload, or `null` if the
  * URL doesn't map to a known document. Matches `/{lang}/{segment}/{slug}`
  * against every configured collection.
@@ -74,7 +90,7 @@ export async function resolveOEmbed(
   const collection = collections.find((c) => c.config.pathSegment === segment);
   if (!collection) return null;
 
-  const doc = await collection.getOne(slug, { locale: lang });
+  const doc = await getDocOrNull(collection, slug, lang);
   if (!doc) return null;
 
   const fm = doc.frontmatter;

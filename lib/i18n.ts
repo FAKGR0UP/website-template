@@ -19,21 +19,6 @@ export const localeNames: Record<Locale, string> = {
 };
 
 /**
- * Replace (or insert) the locale segment in a pathname.
- * "/en/blog/foo" + "fr" → "/fr/blog/foo"
- * "/blog/foo"    + "fr" → "/fr/blog/foo"
- */
-export function withLocale(pathname: string, locale: Locale): string {
-  const segments = pathname.split("/").filter(Boolean);
-  if (segments.length && isLocale(segments[0])) {
-    segments[0] = locale;
-  } else {
-    segments.unshift(locale);
-  }
-  return "/" + segments.join("/");
-}
-
-/**
  * Build the absolute-URL hreflang map for a path that exists in every locale.
  * Useful for static pages (homepage, /blog index, etc).
  */

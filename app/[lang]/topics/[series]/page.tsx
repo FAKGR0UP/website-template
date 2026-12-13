@@ -36,10 +36,15 @@ function seriesTitleFromPosts(
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
+  // Only locales that have posts in the series: the page 404s otherwise, and
+  // prerendering those 404s would publish dead URLs.
   const slugs = await blog.getAllSeriesSlugs(LOCALES);
   const out: Params[] = [];
   for (const lang of LOCALES) {
-    for (const series of slugs) out.push({ lang, series });
+    for (const series of slugs) {
+      const posts = await blog.getBySeries(series, { locale: lang });
+      if (posts.length) out.push({ lang, series });
+    }
   }
   return out;
 }
