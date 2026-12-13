@@ -6,16 +6,13 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CollectionJsonLd } from "@/components/seo/collection-jsonld";
 import { glossary } from "@/next-md-blog.config";
 import { siteConfig } from "@/site.config";
-import { LOCALES, hreflangFor } from "@/lib/i18n";
+import { localeUrl } from "@/lib/url";
+import { hreflangFor } from "@/lib/i18n";
 import { toCollectionItems } from "@/lib/collection";
 import { homeCrumb } from "@/lib/breadcrumbs";
 import { getDictionary, hasLocale } from "../dictionaries";
 
 type Params = { lang: string };
-
-export async function generateStaticParams() {
-  return LOCALES.map((lang) => ({ lang }));
-}
 
 export async function generateMetadata({
   params,
@@ -30,13 +27,13 @@ export async function generateMetadata({
     title: pageTitle(dict.glossary.title),
     description: dict.glossary.intro,
     alternates: {
-      canonical: `${siteConfig.url}/${lang}/glossary`,
+      canonical: localeUrl(lang, "/glossary"),
       languages: hreflangFor(siteConfig.url, "/glossary"),
       types: feedDiscoveryTypes(lang),
     },
     ...socialMetadata({
       lang,
-      url: `${siteConfig.url}/${lang}/glossary`,
+      url: localeUrl(lang, "/glossary"),
       title: dict.glossary.title,
       description: dict.glossary.intro,
     }),
@@ -53,7 +50,7 @@ export default async function GlossaryIndex({
   const locale = lang;
   const dict = await getDictionary(locale);
   const terms = await glossary.getAll({ locale });
-  const url = `${siteConfig.url}/${lang}/glossary`;
+  const url = localeUrl(lang, "/glossary");
 
   return (
     <>

@@ -14,6 +14,7 @@
 import { blog, glossary } from "../next-md-blog.config";
 import { siteConfig } from "../site.config";
 import { LOCALES } from "../lib/i18n";
+import { localeUrl } from "../lib/url";
 
 const KEY = process.env.NEXT_PUBLIC_INDEXNOW_KEY;
 const HOST = siteConfig.url.replace(/^https?:\/\//, "");
@@ -31,9 +32,9 @@ async function main() {
   const urls = new Set<string>();
   urls.add(siteConfig.url);
   for (const lang of LOCALES) {
-    urls.add(`${siteConfig.url}/${lang}`);
-    urls.add(`${siteConfig.url}/${lang}/blog`);
-    urls.add(`${siteConfig.url}/${lang}/glossary`);
+    urls.add(localeUrl(lang));
+    urls.add(localeUrl(lang, "/blog"));
+    urls.add(localeUrl(lang, "/glossary"));
     for (const collection of [blog, glossary]) {
       const docs = await collection.getAll({ locale: lang });
       for (const d of docs) urls.add(collection.url(d.slug, lang));

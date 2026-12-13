@@ -3,15 +3,12 @@ import { pageTitle, socialMetadata } from "@/lib/metadata";
 import { notFound } from "next/navigation";
 import { blog } from "@/next-md-blog.config";
 import { siteConfig } from "@/site.config";
-import { LOCALES, hreflangFor } from "@/lib/i18n";
+import { localeUrl } from "@/lib/url";
+import { hreflangFor } from "@/lib/i18n";
 import { getDictionary, hasLocale } from "../dictionaries";
 import { SearchClient } from "./search-client";
 
 type Params = { lang: string };
-
-export async function generateStaticParams() {
-  return LOCALES.map((lang) => ({ lang }));
-}
 
 export async function generateMetadata({
   params,
@@ -25,12 +22,12 @@ export async function generateMetadata({
     title: pageTitle(dict.metadata.searchTitle),
     description: dict.metadata.searchDescription,
     alternates: {
-      canonical: `${siteConfig.url}/${lang}/search`,
+      canonical: localeUrl(lang, "/search"),
       languages: hreflangFor(siteConfig.url, "/search"),
     },
     ...socialMetadata({
       lang,
-      url: `${siteConfig.url}/${lang}/search`,
+      url: localeUrl(lang, "/search"),
       title: dict.metadata.searchTitle,
       description: dict.metadata.searchDescription,
     }),

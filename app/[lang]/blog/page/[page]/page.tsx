@@ -7,6 +7,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { homeCrumb, blogCrumb } from "@/lib/breadcrumbs";
 import { Pagination } from "@/components/pagination";
 import { siteConfig } from "@/site.config";
+import { localeUrl } from "@/lib/url";
 import { LOCALES, hreflangFor } from "@/lib/i18n";
 import { getDictionary, hasLocale } from "../../../dictionaries";
 
@@ -38,7 +39,7 @@ export async function generateMetadata({
   const locale = lang;
   const dict = await getDictionary(locale);
   const n = Number(page);
-  const url = `${siteConfig.url}/${lang}/blog/page/${n}`;
+  const url = localeUrl(lang, `/blog/page/${n}`);
   return {
     title: pageTitle(`${dict.metadata.blogTitle} — ${dict.blog.page} ${n}`),
     description: dict.metadata.blogDescription,

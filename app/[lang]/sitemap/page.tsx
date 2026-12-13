@@ -4,14 +4,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { blog } from "@/next-md-blog.config";
 import { siteConfig } from "@/site.config";
-import { LOCALES, hreflangFor } from "@/lib/i18n";
+import { localeUrl } from "@/lib/url";
+import { hreflangFor } from "@/lib/i18n";
 import { getDictionary, hasLocale } from "../dictionaries";
 
 type Params = { lang: string };
-
-export async function generateStaticParams() {
-  return LOCALES.map((lang) => ({ lang }));
-}
 
 export async function generateMetadata({
   params,
@@ -28,12 +25,12 @@ export async function generateMetadata({
     robots: { index: false, follow: true },
     description: dict.metadata.sitemapDescription,
     alternates: {
-      canonical: `${siteConfig.url}/${lang}/sitemap`,
+      canonical: localeUrl(lang, "/sitemap"),
       languages: hreflangFor(siteConfig.url, "/sitemap"),
     },
     ...socialMetadata({
       lang,
-      url: `${siteConfig.url}/${lang}/sitemap`,
+      url: localeUrl(lang, "/sitemap"),
       title: dict.metadata.sitemapTitle,
       description: dict.metadata.sitemapDescription,
     }),

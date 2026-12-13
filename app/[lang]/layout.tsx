@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import "../globals.css";
 
 import { siteConfig } from "@/site.config";
+import { localeUrl } from "@/lib/url";
 import { LOCALES, hreflangFor } from "@/lib/i18n";
 import { previewRobots, feedDiscoveryTypes } from "@/lib/metadata";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -35,7 +36,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
-  const url = `${siteConfig.url}/${lang}`;
+  const url = localeUrl(lang);
   return {
     metadataBase: new URL(siteConfig.url),
     title: {

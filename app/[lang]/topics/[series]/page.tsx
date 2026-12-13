@@ -12,6 +12,7 @@ import { toCollectionItems } from "@/lib/collection";
 import { CollectionJsonLd } from "@/components/seo/collection-jsonld";
 import { blog } from "@/next-md-blog.config";
 import { siteConfig } from "@/site.config";
+import { localeUrl } from "@/lib/url";
 import { LOCALES } from "@/lib/i18n";
 import { seriesHreflang } from "@/lib/series";
 import { getDictionary, hasLocale } from "../../dictionaries";
@@ -53,7 +54,7 @@ export async function generateMetadata({
   const locale = lang;
   const posts = await blog.getBySeries(series, { locale });
   const title = seriesTitleFromPosts(posts, series);
-  const url = `${siteConfig.url}/${lang}/topics/${series}`;
+  const url = localeUrl(lang, `/topics/${series}`);
   const description = clampDescription(
     `All posts in the "${title}" series on ${siteConfig.name}, in reading order, each with a short summary and a link to the full guide.`,
   );
@@ -81,7 +82,7 @@ export default async function SeriesPillar({
   const posts = await blog.getBySeries(series, { locale });
   if (!posts.length) notFound();
   const title = seriesTitleFromPosts(posts, series);
-  const url = `${siteConfig.url}/${lang}/topics/${series}`;
+  const url = localeUrl(lang, `/topics/${series}`);
 
   return (
     <>

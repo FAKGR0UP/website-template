@@ -4,7 +4,7 @@ import { composeSitemap } from "@next-md-blog/core";
 import { blog, glossary } from "@/next-md-blog.config";
 import { siteConfig } from "@/site.config";
 import { LOCALES, DEFAULT_LOCALE, hreflangFor } from "@/lib/i18n";
-import { toAbsoluteUrl } from "@/lib/url";
+import { toAbsoluteUrl, localeUrl } from "@/lib/url";
 import { resolveHeroImage } from "@/lib/frontmatter";
 import { getPublishedAuthors } from "@/lib/authors";
 import { seriesHreflang } from "@/lib/series";
@@ -60,7 +60,7 @@ function staticEntry(
   },
 ): Entry {
   return {
-    url: `${siteConfig.url}/${DEFAULT_LOCALE}${path}`,
+    url: localeUrl(DEFAULT_LOCALE, path),
     ...(opts.lastModified ? { lastModified: opts.lastModified } : {}),
     changeFrequency: opts.changeFrequency,
     priority: opts.priority,

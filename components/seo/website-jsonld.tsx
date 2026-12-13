@@ -1,13 +1,14 @@
 import { JsonLd } from "./json-ld";
 import { siteConfig } from "@/site.config";
-import { DEFAULT_LOCALE } from "@/lib/i18n";
+import { localeUrl } from "@/lib/url";
+import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n";
 
-export function WebsiteJsonLd({ locale = DEFAULT_LOCALE }: { locale?: string } = {}) {
+export function WebsiteJsonLd({ locale = DEFAULT_LOCALE }: { locale?: Locale } = {}) {
   const data = {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": `${siteConfig.url}/#website`,
-    url: `${siteConfig.url}/${locale}`,
+    url: localeUrl(locale),
     name: siteConfig.name,
     description: siteConfig.description,
     inLanguage: locale,
@@ -15,7 +16,7 @@ export function WebsiteJsonLd({ locale = DEFAULT_LOCALE }: { locale?: string } =
       "@type": "SearchAction",
       target: {
         "@type": "EntryPoint",
-        urlTemplate: `${siteConfig.url}/${locale}/search?q={search_term_string}`,
+        urlTemplate: localeUrl(locale, "/search?q={search_term_string}"),
       },
       "query-input": "required name=search_term_string",
     },

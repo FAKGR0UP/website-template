@@ -3,16 +3,12 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/seo/json-ld";
 import { siteConfig } from "@/site.config";
-import { LOCALES } from "@/lib/i18n";
+import { localeUrl } from "@/lib/url";
 import { staticPageMetadata } from "@/lib/metadata";
 import { homeCrumb } from "@/lib/breadcrumbs";
 import { getDictionary, hasLocale } from "../dictionaries";
 
 type Params = { lang: string };
-
-export async function generateStaticParams() {
-  return LOCALES.map((lang) => ({ lang }));
-}
 
 export async function generateMetadata({
   params,
@@ -38,7 +34,7 @@ export default async function TermsPage({
   if (!hasLocale(lang)) notFound();
   const locale = lang;
   const dict = await getDictionary(locale);
-  const url = `${siteConfig.url}/${lang}/terms`;
+  const url = localeUrl(lang, "/terms");
   return (
     <>
       <JsonLd

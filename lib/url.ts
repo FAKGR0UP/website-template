@@ -1,4 +1,5 @@
 import { siteConfig } from "@/site.config";
+import type { Locale } from "@/lib/i18n";
 
 /** True for absolute `http(s)://` URLs. */
 export function isAbsoluteUrl(src: string): boolean {
@@ -11,4 +12,9 @@ export function isAbsoluteUrl(src: string): boolean {
  */
 export function toAbsoluteUrl(src: string, base: string = siteConfig.url): string {
   return isAbsoluteUrl(src) ? src : `${base}${src}`;
+}
+
+/** Absolute URL of a localized page, e.g. `localeUrl("fr", "/blog")`. */
+export function localeUrl(lang: Locale, path: string = ""): string {
+  return `${siteConfig.url}/${lang}${path}`;
 }
