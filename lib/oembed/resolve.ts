@@ -10,7 +10,7 @@ import type { OEmbedResponse } from "./types";
  * Used both by `<link rel="alternate" type="application/json+oembed">` tags and
  * by the /oembed route itself.
  */
-export function oembedEndpoint(
+function oembedEndpoint(
   pageUrl: string,
   format: "json" | "xml" = "json",
 ): string {

@@ -1,6 +1,5 @@
 import { defineSite, defineCollection } from "@next-md-blog/core";
 import { siteConfig } from "./site.config";
-import { LOCALES } from "./lib/i18n";
 
 /**
  * Site-wide settings. Shared across every collection.
@@ -57,7 +56,3 @@ export const glossary = defineCollection({
 });
 
 export const collections = [blog, glossary] as const;
-export { LOCALES };
-
-// Default export kept for tooling that imports a single config module.
-export default site;

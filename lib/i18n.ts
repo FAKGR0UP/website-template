@@ -18,13 +18,6 @@ export const localeNames: Record<Locale, string> = {
   de: "Deutsch",
 };
 
-export const localeLabels: Record<Locale, string> = {
-  en: "EN",
-  fr: "FR",
-  es: "ES",
-  de: "DE",
-};
-
 /**
  * Replace (or insert) the locale segment in a pathname.
  * "/en/blog/foo" + "fr" → "/fr/blog/foo"
@@ -37,12 +30,6 @@ export function withLocale(pathname: string, locale: Locale): string {
   } else {
     segments.unshift(locale);
   }
-  return "/" + segments.join("/");
-}
-
-export function stripLocale(pathname: string): string {
-  const segments = pathname.split("/").filter(Boolean);
-  if (segments.length && isLocale(segments[0])) segments.shift();
   return "/" + segments.join("/");
 }
 

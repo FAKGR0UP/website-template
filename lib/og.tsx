@@ -55,7 +55,7 @@ function titleSize(title: string) {
   return 72;
 }
 
-export function OgCard({ title, description, eyebrow }: OgCardProps) {
+function OgCard({ title, description, eyebrow }: OgCardProps) {
   const p = palette();
   const host = new URL(siteConfig.url).host;
   return (

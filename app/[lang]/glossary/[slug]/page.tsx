@@ -7,7 +7,7 @@ import { glossary } from "@/next-md-blog.config";
 import { buildDocumentMetadata } from "@/lib/metadata";
 import { normalizeSchemaDates } from "@/lib/schema-dates";
 import { siteConfig } from "@/site.config";
-import { LOCALES, type Locale } from "@/lib/i18n";
+import { LOCALES } from "@/lib/i18n";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/seo/json-ld";
 import { markdownComponents } from "@/components/markdown/components";

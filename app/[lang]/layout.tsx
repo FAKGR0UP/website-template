@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import "../globals.css";
 
 import { siteConfig } from "@/site.config";
-import { LOCALES, hreflangFor, type Locale } from "@/lib/i18n";
+import { LOCALES, hreflangFor } from "@/lib/i18n";
 import { previewRobots, feedDiscoveryTypes } from "@/lib/metadata";
 import { ThemeProvider } from "@/components/theme-provider";
 import { SiteHeader } from "@/components/site-header";

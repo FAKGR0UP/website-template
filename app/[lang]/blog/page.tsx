@@ -7,7 +7,7 @@ import { Pagination } from "@/components/pagination";
 import { CollectionJsonLd } from "@/components/seo/collection-jsonld";
 import { blog } from "@/next-md-blog.config";
 import { siteConfig } from "@/site.config";
-import { LOCALES, hreflangFor, type Locale } from "@/lib/i18n";
+import { LOCALES, hreflangFor } from "@/lib/i18n";
 import { toCollectionItems } from "@/lib/collection";
 import { homeCrumb } from "@/lib/breadcrumbs";
 import { getDictionary, hasLocale } from "../dictionaries";
