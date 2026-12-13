@@ -18,4 +18,4 @@ npm install
 npm run dev
 ```
 
-See `DESIGN.md` for the design system, `SEO.md` for the launch-phase SEO playbook (read it before going live), and `AGENTS.md` / `CLAUDE.md` for repo conventions.
+See `DESIGN.md` for the design system, `SEO.md` for the launch-phase SEO playbook (read it before going live), `BLOG_WRITING.md` for the prompt every blog post is written with, and `AGENTS.md` / `CLAUDE.md` for repo conventions.
